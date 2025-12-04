@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Richards Web Page</title>
+</head>
+
+<body id="top">
+    <header>
+        <h1>Welcome to Richards Web Page</h1>
+            <!-- Hamburger icon for mobile navigation toggle -->
+            <button id="hamburger" aria-label="Toggle navigation menu" onclick="toggleMenu()">
+                <span style="font-size:2em;">&#9776;</span>
+            </button>
+            <nav id="nav-menu" role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="#top" tabindex="0">Home</a></li>
+                <li><a href="#about-me" tabindex="0">About</a></li>
+                <li><a href="#projects" tabindex="0">Projects</a></li>
+                <li><a href="#skills" tabindex="0">Skills</a></li>
+                <li><a href="#contact" tabindex="0">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="about-me">
+            <h2>About Me</h2>
+            <p>Hello! I'm Richard Kitching, and I'm learning web development. This site is a place to practice HTML,
+                CSS, and more. I enjoy exploring new technologies and building creative projects.</p>
+        </section>
+        <section id="projects">
+            <h2>Projects</h2>
+            <!-- Project search bar below heading, above cards -->
+            <div style="width:100%; display:block; text-align:center; margin-bottom:1em;">
+                <label for="project-search" style="font-weight:bold; margin-right:0.5em; display:inline-block;">Search Projects:</label>
+                <input type="text" id="project-search" style="display:inline-block; max-width:300px;" placeholder="Search projects by keyword or category..." oninput="filterProjects(this.value)">
+            </div>
+            <div id="project-cards">
+                <article data-category="html">
+                    <h3>Project One</h3>
+                    <figure>
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Random Unsplash nature image" class="lightbox-img">
+                        <figcaption>Screenshot of Project One</figcaption>
+                    </figure>
+                    <p>This is a brief description of Project One. It demonstrates basic HTML and CSS skills.</p>
+                </article>
+                <article data-category="js">
+                    <h3>Project Two</h3>
+                    <figure>
+                        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="Random Unsplash tech image" class="lightbox-img">
+                        <figcaption>Screenshot of Project Two</figcaption>
+                    </figure>
+                    <p>This is a brief description of Project Two. It showcases a simple interactive feature using
+                        JavaScript.</p>
+                </article>
+            </div>
+            <!-- Lightbox Modal -->
+            <div id="lightbox-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:1000;">
+                <span id="lightbox-close" style="position:absolute;top:2em;right:2em;font-size:2em;color:#fff;cursor:pointer;">&times;</span>
+                <img id="lightbox-image" src="" alt="Project Image" style="max-width:90vw;max-height:80vh;border-radius:12px;box-shadow:0 4px 32px rgba(0,0,0,0.5);">
+            </div>
+        </section>
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Responsive Design</li>
+                <li>Version Control (Git)</li>
+                <li>Problem Solving</li>
+                <li>Team Collaboration</li>
+            </ul>
+        </section>
+        <section id="contact">
+            <h2>Contact</h2>
+            <form id="contact-form" action="#" method="post" novalidate>
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                    <span class="feedback" id="name-feedback"></span>
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="feedback" id="email-feedback"></span>
+                </div>
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <span class="feedback" id="message-feedback"></span>
+                </div>
+                <button type="submit" tabindex="0">Send Message</button>
+                <div id="form-status" style="margin-top:1em;"></div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Richard Kitching. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
